@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "visitchain"
+version = "0.1.0"
+description = "Trace browser downloads to their root cause through Chromium and Firefox visit chains."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "visitchain contributors" }]
+keywords = ["dfir", "incident-response", "browser-forensics", "chromium", "firefox", "sqlite"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "Intended Audience :: Information Technology",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "hypothesis>=6.100", "ruff==0.17.6"]
+
+[project.scripts]
+visitchain = "visitchain.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/visitchain"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = [".tmp"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["error"]
